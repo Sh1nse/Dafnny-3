@@ -1,0 +1,271 @@
+/* Variáveis CSS para facilitar manutenção */
+:root {
+  --bg-color-start: #0f0f23; /* Azul escuro noturno */
+  --bg-color-end: #000000; /* Preto */
+  --text-color: rgba(255, 255, 255, 0.8); /* Branco para contraste */
+  --shadow-color: rgba(255, 255, 255, 0.1);
+  --border-color: #ffffff;
+  --animation-duration: 10s;
+  --gallery-size: 300px;
+  --headline-font-size: 3rem;
+  --floating-speed: 20s;
+}
+
+/* Reset e estilos globais */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-content: center;
+  background: linear-gradient(180deg, var(--bg-color-start), var(--bg-color-end));
+  background-size: 400% 400%;
+  animation: bg-shift 20s ease-in-out infinite; /* Gradiente animado mais lento */
+  overflow: hidden;
+  font-family: 'Arial', sans-serif;
+  position: relative;
+  color: var(--text-color);
+}
+
+/* Animação do fundo gradiente */
+@keyframes bg-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Tela de Bloqueio */
+#lock-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #ff69b4, #ffb6c1); /* Rosa romântico */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+  cursor: pointer;
+  transition: opacity 0.5s ease;
+}
+
+#gift-box {
+  font-size: 5rem;
+  animation: bounce 2s infinite;
+}
+
+#lock-screen p {
+  font-size: 1.5rem;
+  margin-top: 1rem;
+  text-align: center;
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-10px); }
+  60% { transform: translateY(-5px); }
+}
+
+/* Conteúdo Principal (inicialmente oculto) */
+#main-content {
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+#main-content.hidden {
+  display: none;
+}
+
+#main-content.visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Estrelas Piscando */
+.stars {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.star {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  animation: twinkle 2s infinite ease-in-out;
+}
+
+.star:nth-child(1) { width: 3px; height: 3px; top: 10%; left: 20%; animation-delay: 0s; }
+.star:nth-child(2) { width: 2px; height: 2px; top: 20%; left: 50%; animation-delay: 0.5s; }
+.star:nth-child(3) { width: 4px; height: 4px; top: 30%; left: 80%; animation-delay: 1s; }
+.star:nth-child(4) { width: 2px; height: 2px; top: 40%; left: 10%; animation-delay: 1.5s; }
+.star:nth-child(5) { width: 3px; height: 3px; top: 50%; left: 70%; animation-delay: 2s; }
+.star:nth-child(6) { width: 2px; height: 2px; top: 60%; left: 30%; animation-delay: 2.5s; }
+.star:nth-child(7) { width: 4px; height: 4px; top: 70%; left: 90%; animation-delay: 3s; }
+.star:nth-child(8) { width: 2px; height: 2px; top: 80%; left: 40%; animation-delay: 3.5s; }
+.star:nth-child(9) { width: 3px; height: 3px; top: 90%; left: 60%; animation-delay: 4s; }
+.star:nth-child(10) { width: 2px; height: 2px; top: 15%; left: 85%; animation-delay: 4.5s; }
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+/* Elementos flutuantes (corações e pétalas) */
+.floating-elements {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.floating-elements > div {
+  position: absolute;
+  font-size: 2rem;
+  animation: float var(--floating-speed) linear infinite;
+  opacity: 0.7;
+}
+
+.floating-elements .heart:nth-child(1) { left: 10%; animation-delay: 0s; }
+.floating-elements .petal:nth-child(2) { left: 30%; animation-delay: 5s; }
+.floating-elements .heart:nth-child(3) { left: 50%; animation-delay: 10s; }
+.floating-elements .petal:nth-child(4) { left: 70%; animation-delay: 15s; }
+.floating-elements .heart:nth-child(5) { left: 90%; animation-delay: 20s; }
+.floating-elements .petal:nth-child(6) { left: 20%; animation-delay: 25s; }
+
+@keyframes float {
+  0% { transform: translateY(-100vh) rotate(0deg); }
+  100% { transform: translateY(100vh) rotate(360deg); }
+}
+
+/* Container do título */
+#headline-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 3rem;
+  z-index: 10;
+  position: relative;
+}
+
+#shine {
+  font-size: var(--headline-font-size);
+  font-weight: bold;
+  color: var(--text-color);
+  background: linear-gradient(to right, #fff 0%, #ff69b4 50%, #fff 100%);
+  background-size: 200% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shine 3s infinite linear;
+  text-shadow: 0 0 10px rgba(255, 105, 180, 0.4);
+  text-align: center;
+}
+
+/* Animação do brilho no título */
+@keyframes shine {
+  0% { background-position: -200% 0; }
+  50% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Galeria de imagens */
+.gallery {
+  --d: var(--animation-duration);
+  display: grid;
+  place-items: center;
+  width: var(--gallery-size);
+  position: relative;
+  z-index: 10;
+}
+
+.gallery > img {
+  grid-area: 1 / 1;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 0.5rem solid var(--border-color);
+  box-shadow: 0 0 1rem var(--shadow-color);
+  z-index: 2;
+  will-change: transform, z-index;
+  animation: slide var(--d) infinite, z-order var(--d) infinite steps(1);
+  border-radius: 15px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gallery > img:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 2rem rgba(255, 105, 180, 0.5);
+}
+
+/* Delays e rotações para cada imagem */
+.gallery > img:nth-child(1) { animation-delay: calc(0 * var(--d)); --r: 16deg; }
+.gallery > img:nth-child(2) { animation-delay: calc(-0.2 * var(--d)); --r: -1deg; }
+.gallery > img:nth-child(3) { animation-delay: calc(-0.4 * var(--d)); --r: -19deg; }
+.gallery > img:nth-child(4) { animation-delay: calc(-0.6 * var(--d)); --r: 6deg; }
+.gallery > img:nth-child(5) { animation-delay: calc(-0.8 * var(--d)); --r: -8deg; }
+
+/* Keyframes para slide */
+@keyframes slide {
+  10% { transform: translateX(120%) rotate(var(--r)); }
+  0%, 100%, 20% { transform: translateX(0%) rotate(var(--r)); }
+}
+
+/* Keyframes para z-index */
+@keyframes z-order {
+  10%, 20% { z-index: 1; }
+  80% { z-index: 2; }
+}
+
+@keyframes z-order-last {
+  10%, 20% { z-index: 1; }
+  90% { z-index: 2; }
+}
+
+/* Container da mensagem */
+#message-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 2rem;
+  z-index: 10;
+  position: relative;
+}
+
+#love-message {
+  font-size: 1.2rem;
+  color: var(--text-color);
+  text-align: center;
+  animation: fade-in 2s ease-in-out;
+  font-style: italic;
+}
+
+@keyframes fade-in {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Player de música */
+#bg-music {
+  display: none;
+}
+
+#music-toggle {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: rgba(255, 105, 180, 0.8);
+  color: white;
+  border: none }
